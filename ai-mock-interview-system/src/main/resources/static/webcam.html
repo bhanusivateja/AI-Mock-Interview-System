@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Webcam Monitoring</title>
+
+    <style>
+        body{
+            background:#0f172a;
+            color:white;
+            text-align:center;
+            font-family:Arial;
+        }
+
+        h1{
+            margin-top:30px;
+        }
+
+        video{
+            width:600px;
+            height:450px;
+            border:5px solid white;
+            border-radius:20px;
+        }
+
+        h2{
+            color:#ffcc00;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎥 AI Webcam Monitoring</h1>
+
+<h2>
+    Cheating Count :
+    <span id="count">0</span>
+</h2>
+
+<video id="video" autoplay></video>
+
+<script>
+
+let cheatCount = localStorage.getItem("cheatCount");
+
+if(cheatCount == null)
+{
+    cheatCount = 0;
+}
+
+document.getElementById("count").innerHTML = cheatCount;
+
+navigator.mediaDevices.getUserMedia({
+    video:true
+})
+.then(function(stream){
+
+    document.getElementById("video").srcObject = stream;
+
+})
+.catch(function(error){
+
+    alert("Camera access denied!");
+
+});
+
+document.addEventListener("visibilitychange",function(){
+
+    if(document.hidden)
+    {
+        cheatCount++;
+
+        document.getElementById("count").innerHTML = cheatCount;
+
+        localStorage.setItem(
+            "cheatCount",
+            cheatCount
+        );
+
+        alert(
+            "⚠ Tab Switching Detected!\nCheat Count = "
+            + cheatCount
+        );
+    }
+
+});
+
+window.addEventListener("blur",function(){
+
+    cheatCount++;
+
+    document.getElementById("count").innerHTML = cheatCount;
+
+    localStorage.setItem(
+        "cheatCount",
+        cheatCount
+    );
+
+});
+
+</script>
+
+</body>
+</html>

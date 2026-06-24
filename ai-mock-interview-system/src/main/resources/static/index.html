@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Mock Interview System</title>
+</head>
+<body>
+
+<h2>User Registration</h2>
+
+<input type="text" id="username" placeholder="Username"><br><br>
+
+<input type="email" id="email" placeholder="Email"><br><br>
+
+<input type="password" id="password" placeholder="Password"><br><br>
+
+<button onclick="saveUser()">Save User</button>
+
+<script>
+function saveUser() {
+
+    let user = {
+        username: document.getElementById("username").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+    };
+
+    fetch("http://localhost:9090/users", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(user)
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert("User Saved Successfully!");
+        console.log(data);
+    });
+
+}
+</script>
+
+</body>
+</html>
